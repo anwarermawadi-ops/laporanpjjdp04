@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Laporan PJJ - SDN Duri Pulo 04 Pagi</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Times+New+Roman&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                        },
+                        jakarta: {
+                            navy: '#0f172a',
+                            gold: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        official: ['"Times New Roman"', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Print Stylesheet for official document format */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; padding: 0 !important; margin: 0 !important; }
+            .print-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .page-break { page-break-inside: avoid; }
+        }
+        
+        .print-only { display: none; }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Header Web App -->
+    <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-emerald-900 text-white shadow-md no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3 text-center md:text-left">
+                    <div class="w-14 h-14 bg-white/10 backdrop-blur rounded-2xl p-2 border border-white/20 flex items-center justify-center shrink-0 shadow-inner">
+                        <i class="fa-solid fa-school text-2xl text-amber-300"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 bg-amber-400/90 text-slate-900 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-file-signature text-xs"></i> Laporan Resmi PJJ
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-black tracking-tight">SDN DURI PULO 04 PAGI</h1>
+                        <p class="text-xs sm:text-sm text-brand-100 font-medium">Sistem Generator Laporan Pembelajaran Jarak Jauh</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <div class="hidden sm:block text-right bg-white/10 backdrop-blur px-3.5 py-1.5 rounded-xl border border-white/15 text-xs text-brand-100">
+                        <p class="font-bold text-white" id="header-date">--</p>
+                        <p class="text-[11px] opacity-80">DKI Jakarta Pusat</p>
+                    </div>
+                    <button onclick="resetForm()" class="bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-3 py-2 rounded-lg border border-white/20 transition flex items-center gap-1.5" title="Reset Form">
+                        <i class="fa-solid fa-rotate-left"></i>
+                        <span class="hidden sm:inline">Reset Form</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex space-x-1 sm:space-x-4 overflow-x-auto py-2 scrollbar-none">
+                <button onclick="switchTab('form')" id="tab-form" class="tab-btn active text-brand-700 bg-brand-50 border-brand-500 font-bold px-4 py-2.5 text-xs sm:text-sm rounded-xl border-b-2 flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-pen-to-square"></i> 1. Input Data PJJ
+                </button>
+                <button onclick="switchTab('preview')" id="tab-preview" class="tab-btn text-slate-600 hover:text-brand-700 font-semibold px-4 py-2.5 text-xs sm:text-sm rounded-xl border-b-2 border-transparent flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-file-pdf"></i> 2. Pratinjau Dokumen Resmi
+                </button>
+                <button onclick="switchTab('wa')" id="tab-wa" class="tab-btn text-slate-600 hover:text-brand-700 font-semibold px-4 py-2.5 text-xs sm:text-sm rounded-xl border-b-2 border-transparent flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> 3. Format Text WhatsApp
+                </button>
+                <button onclick="switchTab('history')" id="tab-history" class="tab-btn text-slate-600 hover:text-brand-700 font-semibold px-4 py-2.5 text-xs sm:text-sm rounded-xl border-b-2 border-transparent flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Tersimpan (<span id="saved-count">0</span>)
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-grow w-full">
+
+        <!-- TAB 1: FORM INPUT SECTION -->
+        <section id="sec-form" class="space-y-6">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
+                    <div>
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-list text-brand-600"></i>
+                            Form Laporan Pelaksanaan PJJ
+                        </h2>
+                        <p class="text-xs text-slate-500">Lengkapi data pembelajaran di bawah ini untuk meng-generate laporan resmi.</p>
+                    </div>
+                    <span class="text-xs bg-brand-100 text-brand-800 px-3 py-1 rounded-full font-semibold hidden sm:inline-block">
+                        SDN Duri Pulo 04 Pagi
+                    </span>
+                </div>
+
+                <form id="pjj-form" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    
+                    <!-- Section 1: Identitas Guru & Kelas -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                        <!-- Nama Guru & NIP -->
+                        <div class="md:col-span-1">
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-user-tie text-brand-600 mr-1"></i> Nama Guru / Pengajar <span class="text-red-500">*</span>
+                            </label>
+                            <select id="namaGuru" required onchange="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                                <option value="" disabled selected>-- Pilih Nama Guru --</option>
+                                <!-- Teachers populated via JavaScript -->
+                            </select>
+
+                            <!-- Input NIP Guru -->
+                            <div class="mt-3">
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                    <i class="fa-solid fa-id-card text-brand-600 mr-1"></i> NIP / NIK Guru
+                                </label>
+                                <input type="text" id="nipGuru" placeholder="Contoh: 198501012010011001 atau -" onkeyup="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                            </div>
+                        </div>
+
+                        <!-- Kelas -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-door-open text-brand-600 mr-1"></i> Kelas <span class="text-red-500">*</span>
+                            </label>
+                            <select id="kelas" required onchange="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                                <option value="" disabled selected>-- Pilih Kelas --</option>
+                                <!-- Classes populated via JavaScript -->
+                            </select>
+                        </div>
+
+                        <!-- Mata Pelajaran -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-book-open text-brand-600 mr-1"></i> Mata Pelajaran <span class="text-red-500">*</span>
+                            </label>
+                            <select id="mapel" required onchange="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                                <option value="" disabled selected>-- Pilih Mata Pelajaran --</option>
+                                <!-- Mapel populated via JavaScript -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Section 2: Waktu & Metode -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6">
+                        <!-- Tanggal PJJ -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-calendar-day text-brand-600 mr-1"></i> Tanggal PJJ <span class="text-red-500">*</span>
+                            </label>
+                            <input type="date" id="tanggal" required onchange="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                        </div>
+
+                        <!-- Waktu PJJ -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-clock text-brand-600 mr-1"></i> Jam / Waktu Pelajaran <span class="text-red-500">*</span>
+                            </label>
+                            <input type="text" id="waktu" placeholder="Contoh: 07.00 - 09.30 WIB" required onkeyup="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                        </div>
+
+                        <!-- Metode PJJ -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-laptop-house text-brand-600 mr-1"></i> Metode PJJ <span class="text-red-500">*</span>
+                            </label>
+                            <select id="metode" required onchange="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                                <option value="WhatsApp Group & Penugasan">WhatsApp Group & Penugasan Mandiri</option>
+                                <option value="Zoom Meeting & Discussion">Zoom Meeting & Diskusi Live</option>
+                                <option value="Google Classroom & Video">Google Classroom & Modul Video</option>
+                                <option value="LKS / Buku Paket Digital">LKS / Buku Paket Digital & Lembar Kerja</option>
+                                <option value="Quizizz / Google Form Interaktif">Quizizz / Google Form Interaktif</option>
+                                <option value="Kombinasi Synchronous & Asynchronous">Kombinasi Sync & Async</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Section 3: Kehadiran Murid -->
+                    <div class="bg-slate-50 p-4 sm:p-5 rounded-2xl border border-slate-200">
+                        <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-users text-brand-600"></i> Rekapitulasi Kehadiran Murid
+                        </h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                            <!-- Jumlah Hadir -->
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Jumlah Murid Hadir <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="jumlahHadir" min="0" placeholder="0" required oninput="calculateTotalSiswa(); updatePreviewLive();" class="w-full bg-white border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 pl-9 outline-none transition font-semibold">
+                                    <i class="fa-solid fa-user-check text-emerald-600 absolute left-3 top-3.5 text-xs"></i>
+                                </div>
+                            </div>
+
+                            <!-- Jumlah Tidak Hadir -->
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Jumlah Murid Tidak Hadir <span class="text-red-500">*</span>
+                                </label>
+                                <div class="relative">
+                                    <input type="number" id="jumlahTidakHadir" min="0" value="0" required oninput="calculateTotalSiswa(); updatePreviewLive();" class="w-full bg-white border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 pl-9 outline-none transition font-semibold">
+                                    <i class="fa-solid fa-user-xmark text-rose-500 absolute left-3 top-3.5 text-xs"></i>
+                                </div>
+                            </div>
+
+                            <!-- Total Siswa (Auto calculated) -->
+                            <div>
+                                <label class="block text-xs font-medium text-slate-600 mb-1">
+                                    Total Siswa Terdaftar (Otomatis)
+                                </label>
+                                <div class="bg-white border border-slate-200 rounded-xl p-3 text-sm font-bold text-slate-700 flex justify-between items-center">
+                                    <span id="totalSiswaDisplay">0 Siswa</span>
+                                    <span id="persenHadirBadge" class="text-xs px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-extrabold">100% Hadir</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Detail Siswa Absen/Tidak Hadir -->
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1">
+                                Detail Nama Siswa Tidak Hadir & Alasan (Jika Ada)
+                            </label>
+                            <input type="text" id="detailAbsen" placeholder="Contoh: Budi (Sakit), Ani (Izin), Dede (Kendala HP/Sinyal)" onkeyup="updatePreviewLive()" class="w-full bg-white border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition">
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Materi & Catatan Pembelajaran -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                        <!-- Materi Pembelajaran -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-book text-brand-600 mr-1"></i> Materi / Topik Pembelajaran <span class="text-red-500">*</span>
+                            </label>
+                            <textarea id="materi" rows="3" required placeholder="Tuliskan bab / materi pembelajaran hari ini..." onkeyup="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition"></textarea>
+                        </div>
+
+                        <!-- Catatan / Kendala & Solusi -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
+                                <i class="fa-solid fa-lightbulb text-brand-600 mr-1"></i> Catatan, Kendala & Solusi
+                            </label>
+                            <textarea id="catatan" rows="3" placeholder="Contoh: Siswa aktif berdiskusi. Kendala jaringan bagi 2 siswa disolusikan dengan rekaman materi." onkeyup="updatePreviewLive()" class="w-full bg-slate-50 border border-slate-300 text-slate-800 text-sm rounded-xl focus:ring-brand-500 focus:border-brand-500 p-3 outline-none transition"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Section 5: Upload Foto Kegiatan -->
+                    <div class="border-2 border-dashed border-slate-300 rounded-2xl p-4 sm:p-6 bg-slate-50/50 hover:bg-slate-50 transition">
+                        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-4">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-800 flex items-center gap-2">
+                                    <i class="fa-solid fa-camera text-brand-600"></i> Upload Foto Dokumen Kegiatan PJJ
+                                </h3>
+                                <p class="text-xs text-slate-500">Unggah foto tangkapan layar (screenshot) Zoom, WA Group, atau foto hasil karya/tugas murid.</p>
+                            </div>
+                            <label class="cursor-pointer bg-brand-600 hover:bg-brand-700 text-white font-semibold px-4 py-2 rounded-xl text-xs flex items-center gap-2 transition shadow-sm">
+                                <i class="fa-solid fa-cloud-arrow-up"></i> Pilih Foto
+                                <input type="file" id="fotoInput" accept="image/*" multiple onchange="handleImageUpload(event)" class="hidden">
+                            </label>
+                        </div>
+
+                        <!-- Photo Previews Grid -->
+                        <div id="photoPreviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 min-h-[100px] items-center justify-center border border-slate-200 rounded-xl p-3 bg-white">
+                            <div id="no-photo-msg" class="col-span-full text-center py-6 text-slate-400 text-xs">
+                                <i class="fa-solid fa-images text-3xl mb-2 block opacity-40"></i>
+                                Belum ada foto diunggah. Klik tombol "Pilih Foto" di atas.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 6: Kepala Sekolah Settings -->
+                    <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-slate-700">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-user-shield text-amber-600 text-lg"></i>
+                            <div>
+                                <p class="font-bold">Kepala Sekolah SDN Duri Pulo 04 Pagi:</p>
+                                <p class="text-slate-600">Nama dan NIP Kepala Sekolah untuk lembar pengesahan laporan resmi.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+                            <input type="text" id="namaKepsek" value="Masna Saragih, M.Pd.K" placeholder="Nama Kepala Sekolah" onkeyup="updatePreviewLive()" class="bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none w-full sm:w-56">
+                            <input type="text" id="nipKepsek" value="196803062000032004" placeholder="NIP Kepala Sekolah" onkeyup="updatePreviewLive()" class="bg-white border border-amber-300 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-800 outline-none w-full sm:w-48">
+                        </div>
+                    </div>
+
+                    <!-- Action Submit Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-4 border-t border-slate-100">
+                        <button type="button" onclick="switchTab('preview')" class="w-full sm:w-auto bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-5 py-3 rounded-xl text-xs sm:text-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-eye"></i> Lihat Pratinjau
+                        </button>
+                        <button type="submit" class="w-full sm:w-auto bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl text-xs sm:text-sm transition shadow-md flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-floppy-disk"></i> Simpan Laporan PJJ
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+
+        <!-- TAB 2: OFFICIAL PREVIEW DOCUMENT SECTION -->
+        <section id="sec-preview" class="hidden space-y-4">
+            
+            <!-- Toolbar for print / PDF export -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3 sm:p-4 flex flex-wrap items-center justify-between gap-3 no-print">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <p class="text-xs font-bold text-slate-700">Pratinjau Cetak Siap Dokumen PDF</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button onclick="window.print()" class="bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition shadow flex items-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                    </button>
+                    <button onclick="switchTab('wa')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-4 py-2 rounded-lg transition flex items-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Ke Text WA
+                    </button>
+                </div>
+            </div>
+
+            <!-- Printable Official Document Canvas -->
+            <div class="bg-white rounded-none sm:rounded-2xl shadow-xl border border-slate-300 p-6 sm:p-10 max-w-4xl mx-auto print-container text-slate-900 font-official">
+                
+                <!-- Kop Surat Resmi -->
+                <div class="border-b-4 border-double border-black pb-3 mb-6 text-center relative">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        <div class="w-16 h-16 hidden sm:flex items-center justify-center">
+                            <!-- Logo Jaya Raya DKI Jakarta Placeholder Icon / SVG -->
+                            <svg class="w-14 h-14" viewBox="0 0 100 100">
+                                <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="#15803d" stroke="#f59e0b" stroke-width="4"/>
+                                <text x="50" y="55" font-family="Arial" font-weight="bold" font-size="18" fill="white" text-anchor="middle">DKI</text>
+                            </svg>
+                        </div>
+                        <div class="flex-1 text-center">
+                            <h2 class="text-sm sm:text-base font-bold uppercase tracking-wide">PEMERINTAH PROVINSI DKI JAKARTA</h2>
+                            <h3 class="text-sm sm:text-base font-bold uppercase tracking-wide">DINAS PENDIDIKAN</h3>
+                            <h1 class="text-base sm:text-lg font-black uppercase tracking-wider text-black">SDN DURI PULO 04 PAGI</h1>
+                            <p class="text-[11px] font-sans leading-tight mt-0.5">
+                                Jl. Setiakawan III/25 Kel. Duri Pulo Kec. Gambir Kota Jakarta Pusat<br>
+                                <span class="italic">Website/Email Resmi SDN Duri Pulo 04 Pagi</span>
+                            </p>
+                        </div>
+                        <div class="w-16 h-16 hidden sm:flex items-center justify-center">
+                            <i class="fa-solid fa-graduation-cap text-4xl text-slate-800"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Judul Dokumen -->
+                <div class="text-center my-4">
+                    <h2 class="text-base sm:text-lg font-bold underline uppercase tracking-wider">LAPORAN PELAKSANAAN PEMBELAJARAN JARAK JAUH (PJJ)</h2>
+                    <p class="text-xs font-sans mt-1 text-slate-600">Tahun Ajaran 2026/2027</p>
+                </div>
+
+                <!-- Tabel Informasi Laporan -->
+                <div class="my-6">
+                    <table class="w-full text-xs sm:text-sm border-collapse border border-slate-400">
+                        <tbody>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold bg-slate-50 w-1/3">Nama Guru / NIP</td>
+                                <td class="border border-slate-400 p-2" id="pv-namaGuru">-</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold bg-slate-50">Kelas / Mata Pelajaran</td>
+                                <td class="border border-slate-400 p-2"><span id="pv-kelas">-</span> / <span id="pv-mapel">-</span></td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold bg-slate-50">Hari / Tanggal / Waktu</td>
+                                <td class="border border-slate-400 p-2"><span id="pv-tanggal">-</span> (<span id="pv-waktu">-</span>)</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold bg-slate-50">Metode Pembelajaran</td>
+                                <td class="border border-slate-400 p-2" id="pv-metode">-</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold bg-slate-50">Materi / Topik Pembelajaran</td>
+                                <td class="border border-slate-400 p-2 whitespace-pre-wrap" id="pv-materi">-</td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold bg-slate-50">Rekapitulasi Kehadiran Siswa</td>
+                                <td class="border border-slate-400 p-2">
+                                    <strong>Hadir:</strong> <span id="pv-hadir">0</span> Siswa | 
+                                    <strong>Tidak Hadir:</strong> <span id="pv-tidakHadir">0</span> Siswa 
+                                    (<span id="pv-persen">0%</span> Kehadiran)
+                                    <div id="pv-detailAbsenContainer" class="mt-1 text-xs text-slate-600 hidden">
+                                        <em>Ket. Absen: <span id="pv-detailAbsen">-</span></em>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="border border-slate-400 p-2 font-bold bg-slate-50">Catatan / Kendala & Solusi</td>
+                                <td class="border border-slate-400 p-2 whitespace-pre-wrap" id="pv-catatan">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Lampiran Foto Kegiatan PJJ -->
+                <div class="my-6 page-break">
+                    <h3 class="text-xs sm:text-sm font-bold uppercase border-b border-slate-300 pb-1 mb-3">
+                        Dokumentasi Kegiatan PJJ:
+                    </h3>
+                    <div id="pv-photoGrid" class="grid grid-cols-2 gap-4">
+                        <div class="text-center py-8 text-xs text-slate-400 col-span-2 italic">
+                            (Belum ada foto yang diunggah)
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tanda Tangan Block -->
+                <div class="mt-12 pt-4 grid grid-cols-2 gap-8 text-xs sm:text-sm text-center page-break">
+                    <div>
+                        <p class="mb-1 text-slate-600 font-sans">Mengetahui,</p>
+                        <p class="font-bold">Kepala SDN Duri Pulo 04 Pagi</p>
+                        <div class="h-20 flex items-end justify-center">
+                            <!-- Digital Signature Line / Space -->
+                        </div>
+                        <p class="font-bold underline" id="pv-namaKepsek">Masna Saragih, M.Pd.K</p>
+                        <p class="text-[11px] text-slate-600 font-sans" id="pv-nipKepsek">NIP. 196803062000032004</p>
+                    </div>
+
+                    <div>
+                        <p class="mb-1 text-slate-600 font-sans">Jakarta, <span id="pv-ttdTanggal">17 Agustus 2026</span></p>
+                        <p class="font-bold">Guru Mata Pelajaran / Kelas</p>
+                        <div class="h-20 flex items-end justify-center">
+                            <!-- Digital Signature Line / Space -->
+                        </div>
+                        <p class="font-bold underline" id="pv-ttdGuru">-------------------</p>
+                        <p class="text-[11px] text-slate-600 font-sans" id="pv-ttdNipGuru">NIP/NIK Guru Pengajar</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 3: WHATSAPP TEXT GENERATOR SECTION -->
+        <section id="sec-wa" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 max-w-3xl mx-auto">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-emerald-600 text-lg"></i>
+                            Format Pesan Ringkasan PJJ (WhatsApp)
+                        </h2>
+                        <p class="text-xs text-slate-500">Salin pesan di bawah ini untuk dikirimkan ke grup WA sekolah atau Pengawas.</p>
+                    </div>
+                    <button onclick="copyToClipboard()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow flex items-center gap-2 shrink-0">
+                        <i class="fa-regular fa-copy"></i> Salin Pesan
+                    </button>
+                </div>
+
+                <div class="relative">
+                    <textarea id="waText" rows="16" readonly class="w-full font-mono text-xs sm:text-sm bg-slate-50 p-4 rounded-xl border border-slate-200 text-slate-800 leading-relaxed outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: SAVED REPORTS HISTORY SECTION -->
+        <section id="sec-history" class="hidden space-y-4">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                    <div>
+                        <h2 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-folder-open text-brand-600"></i>
+                            Draf Laporan Tersimpan
+                        </h2>
+                        <p class="text-xs text-slate-500">Daftar laporan PJJ yang telah Anda simpan di perangkat ini.</p>
+                    </div>
+                    <button onclick="clearAllHistory()" class="text-xs text-rose-600 hover:text-rose-800 font-semibold px-3 py-1.5 rounded-lg border border-rose-200 hover:bg-rose-50 transition">
+                        <i class="fa-solid fa-trash-can mr-1"></i> Hapus Semua
+                    </button>
+                </div>
+
+                <div id="historyList" class="space-y-3">
+                    <!-- History items rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Web -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto no-print text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="font-medium">&copy; 2026 SDN Duri Pulo 04 Pagi - DKI Jakarta. All Rights Reserved.</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Sistem Pelaporan Digital Pembelajaran Jarak Jauh (PJJ)</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl z-50 transform translate-y-20 opacity-0 transition-all duration-300 flex items-center gap-2 border border-slate-700">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
+        <span id="toast-msg">Pesan notifikasi...</span>
+    </div>
+
+    <script>
+        // Data guru lengkap sesuai permintaan (48 Nama Guru)
+        const GURU_LIST = [
+            "Sri Asmawati",
+            "Siti Khairiyah",
+            "Puji Andayani",
+            "Mutia Farid",
+            "Sulistin",
+            "Lenny Mailanny Leander",
+            "Anis Yuli Yasinta",
+            "Fitri Nurani",
+            "Ria Handini",
+            "Agus Setiawan",
+            "Kamaluddin Zikri",
+            "Euis Ratnasari",
+            "Andria Ahdiar",
+            "Leonardo Dimas Dewo",
+            "Nurul Amri",
+            "Hafizh Taufiqurahman",
+            "Siti Maemunah",
+            "Suryani Yusuf",
+            "Nisa Chaerunisa",
+            "Yuni Puspita Sari",
+            "Dhany Ekawati",
+            "Devika Widiyastuti",
+            "Ami Natalia Damayanti",
+            "Ersa Rachman",
+            "Muhammad Faisal Ridwan",
+            "Emy Kusmeidayani",
+            "Ela Fuji Lestari",
+            "Murni SIregar",
+            "Bella Destania",
+            "Anwar Ermawadi",
+            "Desta Arif Wahana",
+            "Udin Bahrudin",
+            "Yoga Angelina",
+            "Rachmad Kuncoro",
+            "Nur Ma’arif",
+            "Asep Saepolah",
+            "Muhammad Riziek Syihab",
+            "Taufik",
+            "Mubarok Santosa",
+            "Mochammad Miftahus Surur",
+            "Tuti Haryati",
+            "Alvi Raviansyah",
+            "Basyar Nur Iman",
+            "Rahmat Novianto",
+            "Yugika Wardiana",
+            "Yakobus Totononu",
+            "Fitri Nurani",
+            "Fadhila"
+        ];
+
+        // Data Kelas (1A s/d 6F lengkap)
+        const KELAS_LIST = [
+            "1A", "1B", "1C", "1D", "1E", "1F",
+            "2A", "2B", "2C", "2D", "2E", "2F",
+            "3A", "3B", "3C", "3D", "3E", "3F", "3G",
+            "4A", "4B", "4C", "4D", "4E", "4F",
+            "5A", "5B", "5C", "5D", "5E", "5F",
+            "6A", "6B", "6C", "6D", "6E", "6F"
+        ];
+
+        // Data Mata Pelajaran
+        const MAPEL_LIST = [
+            "Pendidikan Agama",
+            "Pendidikan Pancasila",
+            "Bahasa Indonesia",
+            "Matematika",
+            "IPAS",
+            "Seni Budaya",
+            "PJOK",
+            "PLBJ",
+            "Bahasa Inggris",
+            "KKA"
+        ];
+
+        // Global State Array for Photos Base64
+        let uploadedPhotos = [];
+        let savedReports = [];
+
+        window.addEventListener('DOMContentLoaded', () => {
+            populateDropdowns();
+            setCurrentDate();
+            loadReportsFromMemory();
+            
+            // Set default date input to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggal').value = today;
+            
+            updatePreviewLive();
+        });
+
+        // Function to populate select inputs
+        function populateDropdowns() {
+            const guruSelect = document.getElementById('namaGuru');
+            GURU_LIST.forEach(guru => {
+                const opt = document.createElement('option');
+                opt.value = guru;
+                opt.textContent = guru;
+                guruSelect.appendChild(opt);
+            });
+
+            const kelasSelect = document.getElementById('kelas');
+            KELAS_LIST.forEach(kls => {
+                const opt = document.createElement('option');
+                opt.value = kls;
+                opt.textContent = `Kelas ${kls}`;
+                kelasSelect.appendChild(opt);
+            });
+
+            const mapelSelect = document.getElementById('mapel');
+            MAPEL_LIST.forEach(mapel => {
+                const opt = document.createElement('option');
+                opt.value = mapel;
+                opt.textContent = mapel;
+                mapelSelect.appendChild(opt);
+            });
+        }
+
+        function switchTab(tabName) {
+            // Hide all sections
+            document.getElementById('sec-form').classList.add('hidden');
+            document.getElementById('sec-preview').classList.add('hidden');
+            document.getElementById('sec-wa').classList.add('hidden');
+            document.getElementById('sec-history').classList.add('hidden');
+
+            // Deactivate all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn text-slate-600 hover:text-brand-700 font-semibold px-4 py-2.5 text-xs sm:text-sm rounded-xl border-b-2 border-transparent flex items-center gap-2 transition whitespace-nowrap';
+            });
+
+            // Activate chosen tab
+            document.getElementById(`sec-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = 'tab-btn active text-brand-700 bg-brand-50 border-brand-500 font-bold px-4 py-2.5 text-xs sm:text-sm rounded-xl border-b-2 flex items-center gap-2 transition whitespace-nowrap';
+
+            if (tabName === 'preview' || tabName === 'wa') {
+                updatePreviewLive();
+            }
+        }
+
+        function setCurrentDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formatted = now.toLocaleDateString('id-ID', options);
+            document.getElementById('header-date').textContent = formatted;
+        }
+
+        function formatDateID(dateStr) {
+            if (!dateStr) return '-';
+            const d = new Date(dateStr);
+            if (isNaN(d.getTime())) return dateStr;
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            return d.toLocaleDateString('id-ID', options);
+        }
+
+        function calculateTotalSiswa() {
+            const hadir = parseInt(document.getElementById('jumlahHadir').value) || 0;
+            const tidakHadir = parseInt(document.getElementById('jumlahTidakHadir').value) || 0;
+            const total = hadir + tidakHadir;
+
+            document.getElementById('totalSiswaDisplay').textContent = `${total} Siswa`;
+
+            const badge = document.getElementById('persenHadirBadge');
+            if (total > 0) {
+                const persen = Math.round((hadir / total) * 100);
+                badge.textContent = `${persen}% Hadir`;
+                if (persen >= 90) {
+                    badge.className = "text-xs px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-extrabold";
+                } else if (persen >= 75) {
+                    badge.className = "text-xs px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-extrabold";
+                } else {
+                    badge.className = "text-xs px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 font-extrabold";
+                }
+            } else {
+                badge.textContent = "0% Hadir";
+            }
+        }
+
+        function handleImageUpload(e) {
+            const files = Array.from(e.target.files);
+            if (!files.length) return;
+
+            files.forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    uploadedPhotos.push({
+                        id: Date.now() + Math.random().toString(36).substring(2, 5),
+                        src: event.target.result,
+                        caption: file.name.replace(/\.[^/.]+$/, "")
+                    });
+                    renderPhotoPreviews();
+                    updatePreviewLive();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function removePhoto(id) {
+            uploadedPhotos = uploadedPhotos.filter(p => p.id !== id);
+            renderPhotoPreviews();
+            updatePreviewLive();
+        }
+
+        function updatePhotoCaption(id, newCaption) {
+            const photo = uploadedPhotos.find(p => p.id === id);
+            if (photo) {
+                photo.caption = newCaption;
+                updatePreviewLive();
+            }
+        }
+
+        function renderPhotoPreviews() {
+            const grid = document.getElementById('photoPreviewGrid');
+            grid.innerHTML = '';
+
+            if (uploadedPhotos.length === 0) {
+                grid.innerHTML = `
+                    <div id="no-photo-msg" class="col-span-full text-center py-6 text-slate-400 text-xs">
+                        <i class="fa-solid fa-images text-3xl mb-2 block opacity-40"></i>
+                        Belum ada foto diunggah. Klik tombol "Pilih Foto" di atas.
+                    </div>`;
+                return;
+            }
+
+            uploadedPhotos.forEach(photo => {
+                const item = document.createElement('div');
+                item.className = "relative bg-slate-100 rounded-xl overflow-hidden border border-slate-200 group p-1.5";
+                item.innerHTML = `
+                    <div class="h-28 overflow-hidden rounded-lg relative bg-black/5">
+                        <img src="${photo.src}" class="w-full h-full object-cover">
+                        <button type="button" onclick="removePhoto('${photo.id}')" class="absolute top-1 right-1 bg-rose-600 hover:bg-rose-700 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs shadow-md transition">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+                    <input type="text" value="${photo.caption}" onkeyup="updatePhotoCaption('${photo.id}', this.value)" placeholder="Keterangan..." class="w-full text-[11px] bg-white border border-slate-200 rounded px-1.5 py-1 mt-1 outline-none text-slate-700">
+                `;
+                grid.appendChild(item);
+            });
+        }
+
+        function updatePreviewLive() {
+            const guru = document.getElementById('namaGuru').value || '-';
+            const nipGuru = document.getElementById('nipGuru').value || '';
+            const kelas = document.getElementById('kelas').value || '-';
+            const mapel = document.getElementById('mapel').value || '-';
+            const tanggal = document.getElementById('tanggal').value;
+            const formattedTanggal = formatDateID(tanggal);
+            const waktu = document.getElementById('waktu').value || '-';
+            const metode = document.getElementById('metode').value || '-';
+            const materi = document.getElementById('materi').value || '-';
+            const hadir = parseInt(document.getElementById('jumlahHadir').value) || 0;
+            const tidakHadir = parseInt(document.getElementById('jumlahTidakHadir').value) || 0;
+            const total = hadir + tidakHadir;
+            const persen = total > 0 ? Math.round((hadir / total) * 100) : 0;
+            const detailAbsen = document.getElementById('detailAbsen').value || '-';
+            const catatan = document.getElementById('catatan').value || '-';
+            const kepsek = document.getElementById('namaKepsek').value || 'Masna Saragih, M.Pd.K';
+            const nipKepsek = document.getElementById('nipKepsek').value || '196803062000032004';
+
+            // Populate preview HTML elements
+            document.getElementById('pv-namaGuru').textContent = nipGuru ? `${guru} (NIP. ${nipGuru})` : guru;
+            document.getElementById('pv-kelas').textContent = kelas !== '-' ? `Kelas ${kelas}` : '-';
+            document.getElementById('pv-mapel').textContent = mapel;
+            document.getElementById('pv-tanggal').textContent = formattedTanggal;
+            document.getElementById('pv-waktu').textContent = waktu;
+            document.getElementById('pv-metode').textContent = metode;
+            document.getElementById('pv-materi').textContent = materi;
+            document.getElementById('pv-hadir').textContent = hadir;
+            document.getElementById('pv-tidakHadir').textContent = tidakHadir;
+            document.getElementById('pv-persen').textContent = `${persen}%`;
+            
+            const detailContainer = document.getElementById('pv-detailAbsenContainer');
+            if (tidakHadir > 0 && detailAbsen !== '-') {
+                document.getElementById('pv-detailAbsen').textContent = detailAbsen;
+                detailContainer.classList.remove('hidden');
+            } else {
+                detailContainer.classList.add('hidden');
+            }
+
+            document.getElementById('pv-catatan').textContent = catatan;
+            document.getElementById('pv-namaKepsek').textContent = kepsek;
+            document.getElementById('pv-nipKepsek').textContent = nipKepsek ? `NIP. ${nipKepsek}` : '-';
+            document.getElementById('pv-ttdGuru').textContent = guru !== '-' ? guru : '...............................';
+            document.getElementById('pv-ttdNipGuru').textContent = nipGuru ? `NIP. ${nipGuru}` : 'NIP/NIK Guru Pengajar';
+            document.getElementById('pv-ttdTanggal').textContent = formattedTanggal !== '-' ? formattedTanggal : '--';
+
+            // Populate Photo Grid in Preview Document
+            const pvGrid = document.getElementById('pv-photoGrid');
+            pvGrid.innerHTML = '';
+            if (uploadedPhotos.length === 0) {
+                pvGrid.innerHTML = `
+                    <div class="text-center py-6 text-xs text-slate-400 col-span-2 italic">
+                        (Belum ada foto kegiatan PJJ yang diunggah)
+                    </div>`;
+            } else {
+                uploadedPhotos.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = "border border-slate-300 rounded p-2 text-center bg-white";
+                    card.innerHTML = `
+                        <img src="${p.src}" class="w-full h-44 object-cover rounded mb-1.5 border border-slate-200">
+                        <p class="text-[11px] font-sans text-slate-700 italic font-semibold">${p.caption}</p>
+                    `;
+                    pvGrid.appendChild(card);
+                });
+            }
+
+            // Generate WhatsApp formatted text
+            const waFormat = `*LAPORAN PELAKSANAAN PJJ SDN DURI PULO 04 PAGI* 🏫
+--------------------------------------------------
+👤 *Nama Guru:* ${guru} ${nipGuru ? '(NIP. ' + nipGuru + ')' : ''}
+🏫 *Kelas:* ${kelas !== '-' ? 'Kelas ' + kelas : '-'}
+📚 *Mata Pelajaran:* ${mapel}
+📅 *Hari/Tanggal:* ${formattedTanggal}
+⏰ *Waktu:* ${waktu}
+💻 *Metode PJJ:* ${metode}
+
+📖 *Materi Pembelajaran:*
+${materi}
+
+📊 *Kehadiran Siswa:*
+- Hadir: ${hadir} Siswa (${persen}%)
+- Tidak Hadir: ${tidakHadir} Siswa
+${tidakHadir > 0 ? '- Ket. Absen: ' + detailAbsen : ''}
+
+💡 *Catatan / Kendala & Solusi:*
+${catatan}
+
+--------------------------------------------------
+_Laporan dibuat otomatis via Sistem PJJ SDN Duri Pulo 04 Pagi_`;
+
+            document.getElementById('waText').value = waFormat;
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            const guru = document.getElementById('namaGuru').value;
+            const nipGuru = document.getElementById('nipGuru').value;
+            const kelas = document.getElementById('kelas').value;
+            const mapel = document.getElementById('mapel').value;
+            const tanggal = document.getElementById('tanggal').value;
+
+            if (!guru || !kelas || !mapel) {
+                showToast("Mohon lengkapi Nama Guru, Kelas, dan Mata Pelajaran!", "error");
+                return;
+            }
+
+            const reportObj = {
+                id: Date.now(),
+                guru,
+                nipGuru,
+                kelas,
+                mapel,
+                tanggal,
+                waktu: document.getElementById('waktu').value,
+                metode: document.getElementById('metode').value,
+                materi: document.getElementById('materi').value,
+                hadir: parseInt(document.getElementById('jumlahHadir').value) || 0,
+                tidakHadir: parseInt(document.getElementById('jumlahTidakHadir').value) || 0,
+                detailAbsen: document.getElementById('detailAbsen').value,
+                catatan: document.getElementById('catatan').value,
+                photosCount: uploadedPhotos.length,
+                createdAt: new Date().toLocaleString('id-ID')
+            };
+
+            savedReports.unshift(reportObj);
+            renderHistoryList();
+            showToast("Laporan PJJ berhasil disimpan ke draf!", "success");
+            switchTab('preview');
+        }
+
+        function showToast(msg, type = "success") {
+            const toast = document.getElementById('toast');
+            const icon = document.getElementById('toast-icon');
+            const txt = document.getElementById('toast-msg');
+
+            txt.textContent = msg;
+            if (type === "success") {
+                icon.className = "fa-solid fa-circle-check text-emerald-400 text-base";
+            } else {
+                icon.className = "fa-solid fa-circle-exclamation text-rose-400 text-base";
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function copyToClipboard() {
+            const textarea = document.getElementById('waText');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            showToast("Teks laporan PJJ berhasil disalin!", "success");
+        }
+
+        function resetForm() {
+            document.getElementById('pjj-form').reset();
+            uploadedPhotos = [];
+            renderPhotoPreviews();
+            calculateTotalSiswa();
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggal').value = today;
+            updatePreviewLive();
+            showToast("Form telah di-reset", "success");
+        }
+
+        function renderHistoryList() {
+            const container = document.getElementById('historyList');
+            document.getElementById('saved-count').textContent = savedReports.length;
+
+            if (savedReports.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 text-slate-400 text-xs">
+                        <i class="fa-solid fa-folder-open text-3xl mb-2 opacity-40 block"></i>
+                        Belum ada laporan tersimpan.
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            savedReports.forEach(rep => {
+                const item = document.createElement('div');
+                item.className = "bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex items-center justify-between gap-4 hover:bg-slate-100/80 transition";
+                item.innerHTML = `
+                    <div class="space-y-1">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-brand-100 text-brand-800 text-[10px] font-bold px-2 py-0.5 rounded">Kelas ${rep.kelas}</span>
+                            <span class="text-xs font-bold text-slate-800">${rep.mapel}</span>
+                            <span class="text-[10px] text-slate-500">• ${rep.createdAt}</span>
+                        </div>
+                        <p class="text-xs text-slate-600">Guru: <strong>${rep.guru}</strong> | Hadir: ${rep.hadir} | Foto: ${rep.photosCount}</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="deleteReport(${rep.id})" class="text-rose-600 hover:text-rose-800 p-1.5 text-xs transition" title="Hapus">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        function deleteReport(id) {
+            savedReports = savedReports.filter(r => r.id !== id);
+            renderHistoryList();
+            showToast("Laporan telah dihapus", "success");
+        }
+
+        function clearAllHistory() {
+            savedReports = [];
+            renderHistoryList();
+            showToast("Semua draf laporan telah dibersihkan", "success");
+        }
+
+        function loadReportsFromMemory() {
+            renderHistoryList();
+        }
+    </script>
+</body>
+</html>
